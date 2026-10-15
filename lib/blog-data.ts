@@ -978,6 +978,59 @@ If you're serious about scaling your real estate career, stop grinding in isolat
 
 Ready to level up? Connect with 1159 Realty today and get access to the deals and network that actually matter.`,
   },
+
+  {
+    id: "23",
+    slug: "inside-nova-heights-lagos-what-90m-buys-you",
+    categoryId: "insights",
+    category: "Real Estate Insights",
+    title: "Inside Nova Heights Lagos: What ₦90M Buys You in One of Lekki's Residential Neighbourhoods",
+    author: "Property Consultant",
+    date: "OCTOBER 2026",
+    image: "/blog/october-nova-heights.png",
+    excerpt:
+      "Finding an apartment in Lagos is one thing. Finding one worth living or investing in? That's another conversation. In a great location like Lekki, you'll find developments promising luxury, comfort, exclusivity. But what makes Nova Heights worth paying attention to?",
+    content: `Finding an apartment in Lagos is one thing. Finding one worth living or investing in? That's another conversation we're having.
+
+In a great location like Lekki, you'll find developments promising luxury, comfort, exclusivity yet the area is getting congested and several apartments lack quality.
+
+So what makes Nova Heights, worth paying attention to?
+
+First, Let's Talk About the Address.
+
+There's a reason people pay attention when a new development is announced along the Lekki–Ajah corridor.
+
+But the interesting part is how the location connects to the people who will actually use it.
+
+A development by 1159 gold, Nova Heights is situated within Lekki Scheme II Estate, Abraham Adesanya, with access to important destinations including Lagos Business School, Charterhouse Lagos and the Lekki–Epe Expressway.
+
+For someone considering a home, these connections matter for everyday convenience. For an investor, this is providing access that will drive demand to the apartments.
+
+Now, Let's Talk About the Apartment
+
+Apartments in this neighborhood typically rises 25.3% in value, so if you're spending ₦90 million on an apartment like this one, you can be guaranteed of exceptional value.
+
+Nova Heights consists of 1 & 2 bedroom apartments that is being designed around quality living, with fitted interiors and features intended to make everyday life more convenient. We're talking: Solar panel system, 24/7 water system, Standby generator, CCTV monitoring, Water heater, gas cooker and heat extractor, Fitted wardrobes and cupboards, Inbuilt speakers and 5-year warranty on all external doors.
+
+With expected delivery set for December, 2027, this development is the right choice for you.
+
+The Rental Income Potential
+
+So is Nova Heights worth ₦90 Million for the 1 bedroom apartment or ₦122 Million for the 2 bedroom apartment?
+
+If you're considering location, design, everyday convenience, rental possibilities, documentation and the developer behind the project, then there's more to evaluate than the asking price alone but what the number potentials are saying.
+
+The Ajah axis serves a large and growing population of working professionals, business owners, and expatriates who prefer the relative affordability of this area so you can operate a competitive rental or shortlet operations.
+
+For the 1 bedroom apartment, projected rental revenue falls between ₦5-6M yearly revenue.
+While for the 2 bedroom apartment, projected rental revenue falls between ₦10-13M yearly revenue.
+
+Ready to Secure Your Unit at Nova Heights?
+
+This development is suitable for first time Lagos property buyers with a low entry using our instalment plans, Diasporans abroad who wants to profit from the high demand in Nigeria real estate market, investors and home owners.
+
+To learn more about Nova Heights today, explore available units, and understand the payment structure, visit our 1159Realty website today.`,
+  },
 ];
 
 
