@@ -1031,6 +1031,73 @@ This development is suitable for first time Lagos property buyers with a low ent
 
 To learn more about Nova Heights today, explore available units, and understand the payment structure, visit our 1159Realty website today.`,
   },
+  {
+    id: "24",
+    slug: "the-luxury-getaway-you-deserve",
+    categoryId: "salesbook",
+    category: "The Daring Salesbook",
+    title: "The Luxury Getaway You Deserve",
+    author: "Daring Tribe",
+    date: "DECEMBER 2026",
+    image: "/blog/october-nova-heights.png",
+    excerpt:
+      "Imagine closing a property deal and getting rewarded with a luxury getaway for two. The Nova Heights pre-launch campaign offers realtors vouchers, gadgets, travel experiences and even a car.",
+    content: `Imagine closing a property deal and getting rewarded with a luxury getaway for two.
+
+Sounds exciting, right?
+
+Well, that's one of the rewards up for grabs in the Nova Heights pre-launch sales campaign, and there's plenty more to look forward to.
+
+Through the Sell to Win campaign, 1159 Realty, Nova Heights and Daring Tribe are giving realtors an exciting opportunity to turn property sales into shopping vouchers, gadgets, travel experiences and even a car.
+
+Whether you're aiming for your first sale or looking to close multiple units, there's a reward milestone to work towards.
+
+**So, What's Up for Grabs?**
+
+Let's break it down.
+
+Nova Heights has two apartment categories in the campaign: 1-bedroom apartments valued at ₦90 million and 2-bedroom apartments valued at ₦122 million.
+
+And the rewards get more exciting as the number of units sold increases.
+
+**For 1-bedroom apartment sales:**
+
+- 1 unit: ₦180,000 shopping voucher
+- 2 units: AirPods Max
+- 4 units: Bronze Trip to Accra or Kigali
+- 7 units: Gold Trip to Doha, Zanzibar or Nairobi
+- 14 units: Platinum Reward - a car or a Platinum Trip for Two
+
+**For 2-bedroom apartment sales:**
+
+- 1 unit: ₦250,000 shopping voucher or a two-night luxury resort getaway for two
+- 2 units: DJI Mini 4 Pro Drone with Controller
+- 3 units: Bronze Trip to Accra or Kigali
+- 5 units: Gold Trip to Doha, Zanzibar or Nairobi
+- 10 units: Platinum Reward - a car or a Platinum Trip for Two
+
+If you're wondering about the Platinum Trip destinations, the options include the Maldives, Bali, Singapore and London.
+
+Now, that's quite an incentive to aim for!
+
+**Every Sale Counts, But How Far Can You Go?**
+
+The interesting thing about this campaign is that you don't have to wait until you've sold several units before you qualify for a reward.
+
+Even one qualifying 2-bedroom apartment sale can get you a ₦250,000 shopping voucher or a two-night luxury resort getaway for two. And as your sales increase, so do the rewards.
+
+So, whether your goal is to secure that first sale, earn a new gadget or work your way towards an international trip, there's something to aim for.
+
+**Ready to Sell to Win?**
+
+Explore Nova Heights, connect with your prospects and make every qualifying sale count.
+
+Because this time, your next property deal could take you somewhere exciting!
+
+Sell to Win. Your Next Reward Starts With a Sale.
+
+*Campaign qualification: A sale qualifies once the required initial payment has been received and the transaction verified by 1159 Realty. Rewards apply to qualifying sales concluded within the Nova Heights pre-launch campaign period. Travel rewards, destinations and other incentives are subject to availability and the approved reward budget. Where an agent sells both apartment types, the applicable reward may be determined by the total verified sales value achieved during the campaign.*`,
+  },
 ];
 
 
