@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/log.png",
+        url: "/holiday-favicon.png",
       },
     ],
     apple: "/apple-icon.png",

@@ -1039,7 +1039,7 @@ To learn more about Nova Heights today, explore available units, and understand 
     title: "The Luxury Getaway You Deserve",
     author: "Daring Tribe",
     date: "DECEMBER 2026",
-    image: "/blog/october-nova-heights.png",
+    image: "/blog/image.png",
     excerpt:
       "Imagine closing a property deal and getting rewarded with a luxury getaway for two. The Nova Heights pre-launch campaign offers realtors vouchers, gadgets, travel experiences and even a car.",
     content: `Imagine closing a property deal and getting rewarded with a luxury getaway for two.
