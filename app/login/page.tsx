@@ -106,13 +106,24 @@ export default function LoginPage() {
           <form onSubmit={onSubmit} className="mt-8 space-y-4">
             <div>
               <label className="text-sm font-medium text-[#3E2C1C]">Email</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/60 bg-white/55 px-4 py-3 text-sm text-[#3E2C1C] outline-none backdrop-blur-sm focus:ring-2 focus:ring-[#D4AF37]"
-              />
+              <div className="relative mt-1">
+                {lastMethod === "email" && (
+                  <span className="absolute -top-2.5 right-3 z-10 rounded-full border border-[#D4AF37]/70 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+                    Last used
+                  </span>
+                )}
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={`w-full rounded-xl bg-white/55 px-4 py-3 text-sm text-[#3E2C1C] outline-none backdrop-blur-sm focus:ring-2 focus:ring-[#D4AF37] ${
+                    lastMethod === "email"
+                      ? "border border-[#D4AF37] ring-1 ring-[#D4AF37]/40"
+                      : "border border-white/60"
+                  }`}
+                />
+              </div>
             </div>
             <div>
               <label className="text-sm font-medium text-[#3E2C1C]">Password</label>
@@ -129,31 +140,30 @@ export default function LoginPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="relative w-full bg-[#3E2C1C] text-[#F5F5F0] hover:bg-[#3E2C1C]/90 py-6"
+              className="w-full bg-[#3E2C1C] text-[#F5F5F0] hover:bg-[#3E2C1C]/90 py-6"
             >
               {loading ? "Signing in…" : "Sign in"}
-              {lastMethod === "email" && (
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
-                  Last used
-                </span>
-              )}
             </Button>
           </form>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={googleSignIn}
-            disabled={googleLoading}
-            className="relative mt-3 w-full border-[#3E2C1C]/20 bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)]"
-          >
-            <Icons.google className="mr-2 h-4 w-4 shrink-0" />
-            {googleLoading ? "Redirecting…" : "Continue with Google"}
+          <div className="relative mt-3">
             {lastMethod === "google" && (
-              <span className="ml-2 rounded-full bg-[#D4AF37]/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+              <span className="absolute -top-2.5 right-3 z-10 rounded-full border border-[#D4AF37]/70 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
                 Last used
               </span>
             )}
-          </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={googleSignIn}
+              disabled={googleLoading}
+              className={`w-full bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)] ${
+                lastMethod === "google" ? "border-[#D4AF37] ring-1 ring-[#D4AF37]/40" : "border-[#3E2C1C]/20"
+              }`}
+            >
+              <Icons.google className="mr-2 h-4 w-4 shrink-0" />
+              {googleLoading ? "Redirecting…" : "Continue with Google"}
+            </Button>
+          </div>
           <p className="mt-6 text-center text-sm text-[#6D5D56]">
             Don’t have an account yet?{" "}
             <Link href="/signup" className="font-semibold text-[#D4AF37] hover:underline">
