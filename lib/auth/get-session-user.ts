@@ -2,6 +2,7 @@ import type { User } from "@supabase/supabase-js"
 import { cookies } from "next/headers"
 import { SESSION_EXPIRED_ERROR } from "@/lib/auth/auth-errors"
 import { decodeJwtPayload, isAccessTokenValid } from "@/lib/auth/jwt"
+import { isIdleSession } from "@/lib/auth/idle-session"
 import { readStoredAuthSession, userFromStoredSession } from "@/lib/auth/read-auth-cookies"
 
 export type SessionState =
@@ -14,7 +15,12 @@ export type SessionState =
 export async function getSessionState(): Promise<SessionState> {
   try {
     const cookieStore = await cookies()
-    const session = readStoredAuthSession(cookieStore.getAll())
+    const allCookies = cookieStore.getAll()
+    const session = readStoredAuthSession(allCookies)
+
+    if (isIdleSession(allCookies)) {
+      return { kind: "expired" }
+    }
 
     if (!session?.access_token) {
       return { kind: "none" }

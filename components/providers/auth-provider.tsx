@@ -12,6 +12,7 @@ import {
 import type { User } from "@supabase/supabase-js"
 import { SESSION_EXPIRED_ERROR } from "@/lib/auth/auth-errors"
 import { redirectToBuddyCookieRefresh } from "@/lib/auth/session-recovery"
+import { startLastActiveTracker } from "@/lib/auth/touch-last-active"
 
 type AuthContextValue = {
   user: User | null
@@ -70,6 +71,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       mounted = false
     }
   }, [refresh])
+
+  useEffect(() => {
+    if (!user) return
+    return startLastActiveTracker()
+  }, [user])
 
   const signOut = useCallback(async () => {
     try {

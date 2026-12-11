@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
 import { useAuth } from "@/components/providers/auth-provider"
 import { Icons } from "@/components/icons"
+import { readLastSignInMethod, rememberSignInMethod, type SignInMethod } from "@/lib/auth/last-signin"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -18,6 +19,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
+  const [lastMethod, setLastMethod] = useState<SignInMethod | null>(null)
+
+  useEffect(() => {
+    setLastMethod(readLastSignInMethod())
+  }, [])
 
   useEffect(() => {
     if (authLoading) return
@@ -29,6 +35,7 @@ export default function LoginPage() {
     setLoading(true)
     setError(null)
     try {
+      rememberSignInMethod("email")
       const supabase = createClient()
       const { error: authError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
@@ -52,6 +59,7 @@ export default function LoginPage() {
     setError(null)
     setGoogleLoading(true)
     try {
+      rememberSignInMethod("google")
       const supabase = createClient()
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -98,13 +106,24 @@ export default function LoginPage() {
           <form onSubmit={onSubmit} className="mt-8 space-y-4">
             <div>
               <label className="text-sm font-medium text-[#3E2C1C]">Email</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/60 bg-white/55 px-4 py-3 text-sm text-[#3E2C1C] outline-none backdrop-blur-sm focus:ring-2 focus:ring-[#D4AF37]"
-              />
+              <div className="relative mt-1">
+                {lastMethod === "email" && (
+                  <span className="absolute -top-2.5 right-3 z-10 rounded-full border border-[#D4AF37]/70 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+                    Last used
+                  </span>
+                )}
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={`w-full rounded-xl bg-white/55 px-4 py-3 text-sm text-[#3E2C1C] outline-none backdrop-blur-sm focus:ring-2 focus:ring-[#D4AF37] ${
+                    lastMethod === "email"
+                      ? "border border-[#D4AF37] ring-1 ring-[#D4AF37]/40"
+                      : "border border-white/60"
+                  }`}
+                />
+              </div>
             </div>
             <div>
               <label className="text-sm font-medium text-[#3E2C1C]">Password</label>
@@ -126,16 +145,25 @@ export default function LoginPage() {
               {loading ? "Signing in…" : "Sign in"}
             </Button>
           </form>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={googleSignIn}
-            disabled={googleLoading}
-            className="mt-3 w-full border-[#3E2C1C]/20 bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)]"
-          >
-            <Icons.google className="mr-2 h-4 w-4 shrink-0" />
-            {googleLoading ? "Redirecting…" : "Continue with Google"}
-          </Button>
+          <div className="relative mt-3">
+            {lastMethod === "google" && (
+              <span className="absolute -top-2.5 right-3 z-10 rounded-full border border-[#D4AF37]/70 bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+                Last used
+              </span>
+            )}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={googleSignIn}
+              disabled={googleLoading}
+              className={`w-full bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)] ${
+                lastMethod === "google" ? "border-[#D4AF37] ring-1 ring-[#D4AF37]/40" : "border-[#3E2C1C]/20"
+              }`}
+            >
+              <Icons.google className="mr-2 h-4 w-4 shrink-0" />
+              {googleLoading ? "Redirecting…" : "Continue with Google"}
+            </Button>
+          </div>
           <p className="mt-6 text-center text-sm text-[#6D5D56]">
             Don’t have an account yet?{" "}
             <Link href="/signup" className="font-semibold text-[#D4AF37] hover:underline">
