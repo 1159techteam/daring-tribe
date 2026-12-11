@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
 import { useAuth } from "@/components/providers/auth-provider"
 import { Icons } from "@/components/icons"
+import { readLastSignInMethod, rememberSignInMethod, type SignInMethod } from "@/lib/auth/last-signin"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -18,6 +19,11 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
+  const [lastMethod, setLastMethod] = useState<SignInMethod | null>(null)
+
+  useEffect(() => {
+    setLastMethod(readLastSignInMethod())
+  }, [])
 
   useEffect(() => {
     if (authLoading) return
@@ -29,6 +35,7 @@ export default function LoginPage() {
     setLoading(true)
     setError(null)
     try {
+      rememberSignInMethod("email")
       const supabase = createClient()
       const { error: authError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
@@ -52,6 +59,7 @@ export default function LoginPage() {
     setError(null)
     setGoogleLoading(true)
     try {
+      rememberSignInMethod("google")
       const supabase = createClient()
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -121,9 +129,14 @@ export default function LoginPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#3E2C1C] text-[#F5F5F0] hover:bg-[#3E2C1C]/90 py-6"
+              className="relative w-full bg-[#3E2C1C] text-[#F5F5F0] hover:bg-[#3E2C1C]/90 py-6"
             >
               {loading ? "Signing in…" : "Sign in"}
+              {lastMethod === "email" && (
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+                  Last used
+                </span>
+              )}
             </Button>
           </form>
           <Button
@@ -131,10 +144,15 @@ export default function LoginPage() {
             variant="outline"
             onClick={googleSignIn}
             disabled={googleLoading}
-            className="mt-3 w-full border-[#3E2C1C]/20 bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)]"
+            className="relative mt-3 w-full border-[#3E2C1C]/20 bg-white/50 py-6 text-[#3E2C1C] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8D5B3E]/40 hover:bg-[#8D5B3E]/10 hover:text-[#8D5B3E] hover:shadow-[0_12px_28px_rgba(141,91,62,0.15)]"
           >
             <Icons.google className="mr-2 h-4 w-4 shrink-0" />
             {googleLoading ? "Redirecting…" : "Continue with Google"}
+            {lastMethod === "google" && (
+              <span className="ml-2 rounded-full bg-[#D4AF37]/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8D5B3E]">
+                Last used
+              </span>
+            )}
           </Button>
           <p className="mt-6 text-center text-sm text-[#6D5D56]">
             Don’t have an account yet?{" "}
